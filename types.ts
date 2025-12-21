@@ -1,14 +1,13 @@
 
-export type ApplicantCategory = 'MANDARIN' | 'NON_MANDARIN' | 'OTHER';
+export type ApplicantCategory = 'MANDARIN_APPLY' | 'MANDARIN_RESUME' | 'NON_MANDARIN_RESUME' | 'DROP' | 'OTHER';
 
 export interface Applicant {
   id: string;
-  email: string; // Unique identifier for distinct check
+  email: string;
   name: string;
   appliedDate: string; // ISO string
   source: string;
-  category: ApplicantCategory; // Replaces isMandarin
-  actionType?: 'APPLY' | 'DROP'; // New field to distinguish challenge type
+  category: ApplicantCategory;
 }
 
 export interface Recruiter {
@@ -16,24 +15,12 @@ export interface Recruiter {
   name: string;
   avatar: string;
   applicants: Applicant[];
-  weeklyCount: number; // New field for manual weekly tracking
+  weeklyCount: number;
   company: string;
   isBot?: boolean;
-}
-
-export interface MonthlyStat {
-  month: string; // "Jan 2024"
-  count: number;
-}
-
-export interface CampaignState {
-  currentUser: Recruiter | null;
-  allRecruiters: Recruiter[];
 }
 
 export interface CampaignConfig {
   startDate: string; // YYYY-MM-DD
   endDate: string;   // YYYY-MM-DD
-  weeklyStartDate?: string;
-  weeklyEndDate?: string;
 }
